@@ -1,0 +1,249 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <h1>Hi, I'm Aditya 👋</h1>
+
+    <p>Python Developer | Django Developer | Full Stack Learner</p>
+
+    <button onclick="location.href='#projects'">
+        View My Projects
+    </button>
+
+    <div class="social-icons">
+
+        <a href="https://github.com/Aditya0420397" target="_blank">
+        <i class="fab fa-github"></i>
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/aditya-shekhar-62ba68415/" target="_blank">
+        <i class="fab fa-linkedin"></i>
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/_aaddiiii_1972__/" target="_blank">
+        <i class="fab fa-instagram"></i>
+    </a>
+
+    <!-- Email -->
+    <a href="mailto:aditiwari639@gmail.com?subject=Portfolio%20Inquiry&body=Hi%20Aditya,%0A%0AI%20visited%20your%20portfolio%20website.%0A">
+        <i class="fas fa-envelope"></i>
+    </a>
+
+    </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about" id="about">
+
+    <h2>About Me</h2>
+
+    <div class="about-container">
+
+        <div class="about-image">
+
+            <img
+                src="{% static 'images/profile.jpeg' %}"
+                class="profile-pic"
+                alt="Aditya">
+
+        </div>
+
+        <div class="about-text">
+
+            <h3>Python & Django Developer</h3>
+
+            <p>
+                Hello! I'm Aditya, a passionate Python and Django developer.
+                I enjoy building responsive and user-friendly web applications.
+                I'm currently learning Full Stack Development and constantly
+                improving my programming and problem-solving skills.
+            </p>
+
+            <p>
+                My goal is to become a Full Stack Developer and build scalable
+                applications using modern technologies.
+            </p>
+
+            <a href="{% static 'resume/Aditya_Shekhar_Tiwari_ATS_Resume.pdf' %}" download class="resume-btn">
+    Download Resume
+</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= SKILLS ================= -->
+
+<section class="skills" id="skills">
+
+    <h2>My Skills</h2>
+
+    <div class="skill-grid">
+
+        <div class="skill-card">
+            <i class="fab fa-python skill-icon"></i>
+            <h3>Python</h3>
+            <p>Backend Development</p>
+        </div>
+
+        <div class="skill-card">
+            <i class="fas fa-code skill-icon"></i>
+            <h3>Django</h3>
+            <p>Web Framework</p>
+        </div>
+
+        <div class="skill-card">
+            <i class="fab fa-html5 skill-icon"></i>
+            <h3>HTML5</h3>
+            <p>Website Structure</p>
+        </div>
+
+        <div class="skill-card">
+            <i class="fab fa-css3-alt skill-icon"></i>
+            <h3>CSS3</h3>
+            <p>Responsive Design</p>
+        </div>
+
+        <div class="skill-card">
+            <i class="fab fa-js-square skill-icon"></i>
+            <h3>JavaScript</h3>
+            <p>Interactive Websites</p>
+        </div>
+
+        <div class="skill-card">
+            <i class="fab fa-git-alt skill-icon"></i>
+            <h3>Git & GitHub</h3>
+            <p>Version Control</p>
+        </div>
+
+    </div>
+
+
+</section>
+
+    </div>
+
+
+<!-- ================= PROJECTS ================= -->
+
+<section class="projects" id="projects">
+
+    <h2>My Projects</h2>
+
+    <div class="project-grid">
+
+        <div class="project-card">
+
+            <img src="{% static 'images/portfolio.png' %}" alt="Portfolio Website">
+
+            <h3>Portfolio Website</h3>
+
+            <p>
+                Personal portfolio built using Django,
+                HTML, CSS and Python.
+            </p>
+
+        </div>
+
+    </div>
+    <div class="project-card">
+
+    <img src="{% static 'images/resume_builder.png' %}" alt="Resume Builder">
+
+    <h3>Resume Builder</h3>
+
+    <p>
+        A Resume Builder web application developed using Python and Django.
+        It allows users to enter their details and generate a professional resume.
+    </p>
+</div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact" id="contact">
+
+    <h2>Contact Me</h2>
+
+    <p>
+        Have a project or opportunity?
+        Feel free to send me a message.
+    </p>
+
+    {% if success %}
+    <div class="success-message">
+        ✅ Thank you! Your message has been sent successfully.
+    </div>
+    {% endif %}
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="form-row">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Your Name"
+                required>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Your Email"
+                required>
+
+        </div>
+
+        <input
+            type="text"
+            name="subject"
+            placeholder="Subject"
+            required>
+
+        <textarea
+            name="message"
+            rows="7"
+            placeholder="Write your message..."
+            required></textarea>
+
+        <button type="submit">
+            Send Message
+        </button>
+
+    </form>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h3>Aditya</h3>
+
+    <p>
+        Python Developer | Django Developer | Full Stack Learner
+    </p>
+
+    <p style="margin-top:25px;">
+        © 2026 Aditya. All Rights Reserved.
+    </p>
+
+</footer>
+
+{% endblock %}
